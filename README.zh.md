@@ -22,7 +22,7 @@
 ## 安装
 
 已发布到 npm：`dsh-open-code-workspace`。在 **插件** 页面安装，或把包名交给安装器
-（`dsh-open-code-workspace@0.1.0`）。它的 patch 只插入一行：
+（`dsh-open-code-workspace@0.1.2`）。它的 patch 只插入一行：
 
 ```yaml
 - insert:
@@ -59,14 +59,18 @@ $DSH_HOME/multiroot/<文件标题>-<目录列表哈希>/
 见 [`docs/DETAIL.md`](docs/DETAIL.md)：为什么用 `shell.overlay`、两个 Host 路由的分工、
 以及安全边界。简述：客户端只负责在 `[data-sidebar-workspace-header]` 旁绘制按钮，
 Host 端负责系统对话框和 junction 聚合——浏览器两样都做不到，而 `resource` 路由只响应
-`GET`/`HEAD`。两个 Host 路由都会先调用 `ctx.connection.authorizeIndex`，只接受 DSH
-页面已认证的浏览器会话，其他来源一律返回 `401`。
+`GET`/`HEAD`。两个 Host 路由都声明了 `auth: 'required'`，由 DSH WebServer 在进入
+处理函数之前检查浏览器会话和请求来源；未认证或跨站请求不会触发对话框或创建链接。
 
 ## 常见问题
 
 * **看不到按钮** —— 刷新页面；收起搜索框；把侧栏拉宽，让标题栏的操作区露出来。
 * **`打开失败：picker-unavailable`** —— Linux 装 `zenity`/`kdialog`，或检查对应平台的对话框命令。
 * **`farm-failed` / `EPERM`** —— 所在磁盘不允许创建 reparse point / 符号链接。
+
+## 升级
+
+0.1.2 适配 DSH 0.3 的 WebServer 认证接口。升级到 0.1.2 后刷新一次网页即可。
 
 ## 开发
 

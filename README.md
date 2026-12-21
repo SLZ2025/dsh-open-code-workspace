@@ -33,7 +33,7 @@ is copied, and the file itself is never executed.
 ## Install
 
 Published on npm as `dsh-open-code-workspace`. Install it from the **Plugins** page,
-or hand the package spec to the installer (`dsh-open-code-workspace@0.1.0`). The
+or hand the package spec to the installer (`dsh-open-code-workspace@0.1.2`). The
 bundle is a normal DSH bundle whose patch inserts one row:
 
 ```yaml
@@ -75,9 +75,10 @@ See [`docs/DETAIL.md`](docs/DETAIL.md) for the Slot reasoning, the two Host rout
 and the safety notes. In short: the client half registers a button in
 `shell.overlay` and anchors it to `[data-sidebar-workspace-header]`; the Host half
 owns the native dialog and the junction farm, because a browser can do neither and
-a `resource` route only answers `GET`/`HEAD`. Both Host routes first call
-`ctx.connection.authorizeIndex`, so they accept only the DSH page the browser
-session authenticated and answer `401` to anything else.
+a `resource` route only answers `GET`/`HEAD`. Both Host routes declare
+`auth: 'required'`, so DSH's WebServer verifies the browser session and request
+source before the handler runs; unauthenticated or cross-site requests are
+refused before any dialog or link work happens.
 
 ## Troubleshooting
 
@@ -86,6 +87,11 @@ session authenticated and answer `401` to anything else.
 * **`打开失败：picker-unavailable`** — install `zenity`/`kdialog` (Linux) or check the
   dialog command for your platform.
 * **`farm-failed` / `EPERM`** — the volume refuses reparse points / symlinks.
+
+## Upgrading
+
+0.1.2 updates the Host routes to DSH 0.3's WebServer authentication contract.
+Upgrade to 0.1.2 and refresh the Web page once after the plugin reloads.
 
 ## Development
 

@@ -13,9 +13,9 @@
  *      opens a multi-root workspace.
  *
  * Both routes are plain `handler` routes: resource routes only answer GET/HEAD
- * over HTTP, and the client has to POST a path. Both are also gated by
- * `ctx.connection.authorizeIndex`, the same browser-session check DSH's own
- * pages use, so a Web page that is not the DSH UI cannot drive them.
+ * over HTTP, and the client has to POST a path. Both declare the WebServer's
+ * `required` auth policy, so DSH checks the request source and authenticated
+ * browser session before the handler runs.
  */
 import { existsSync, mkdirSync, readFileSync, statSync, symlinkSync } from 'node:fs'
 import { createHash } from 'node:crypto'
@@ -23,7 +23,7 @@ import { spawn } from 'node:child_process'
 import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 
-export const inject = ['webServer', 'connection']
+export const inject = ['webServer']
 
 const ROUTE_PREFIX = '/dsh-open-code-workspace/'
 const DSH_HOME = process.env.DSH_HOME ?? join(homedir(), '.dsh')
@@ -46,12 +46,8 @@ export function apply(ctx) {
         return ctx.webServer.register({
           kind: 'exact',
           path,
+          auth: 'required',
           handler: (request, response) => {
-            // Both routes act on the user's machine (native dialog, links on
-            // disk), so they accept only the page DSH itself authenticated:
-            // `authorizeIndex` validates the browser session cookie and owns the
-            // 401/redirect response when it refuses.
-            if (!ctx.connection.authorizeIndex(request, response)) return
             return serve(respond, request, response)
           },
         })
