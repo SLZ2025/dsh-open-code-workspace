@@ -3,6 +3,11 @@
 在 **DeepSeek Harness** 侧栏中打开 VS Code 的 `.code-workspace` 文件，把文件里列出的
 多个目录当成**一个多根工作区**——相当于 VS Code 的「文件 → 从文件打开工作区」。
 
+在 DeepSeek Harness 里显示的说明会跟随当前界面语言，提供 8 种语言：
+[English](docs/GUIDE.md) · [简体中文](docs/GUIDE.zh.md) · [日本語](docs/GUIDE.ja.md) ·
+[Español](docs/GUIDE.es.md) · [Français](docs/GUIDE.fr.md) · [Deutsch](docs/GUIDE.de.md) ·
+[Русский](docs/GUIDE.ru.md) · [Português (Brasil)](docs/GUIDE.pt.md)。
+
 ## 它做了什么
 
 侧栏 **工作区** 标题右侧、放大镜左边会多出一个小文件夹图标。点击后：
@@ -22,7 +27,7 @@
 ## 安装
 
 已发布到 npm：`dsh-open-code-workspace`。在 **插件** 页面安装，或把包名交给安装器
-（`dsh-open-code-workspace@0.1.2`）。它的 patch 只插入一行：
+（`dsh-open-code-workspace@0.2.0`）。它的 patch 只插入一行：
 
 ```yaml
 - insert:
@@ -70,7 +75,8 @@ Host 端负责系统对话框和 junction 聚合——浏览器两样都做不�
 
 ## 升级
 
-0.1.2 适配 DSH 0.3 的 WebServer 认证接口。升级到 0.1.2 后刷新一次网页即可。
+0.2.0 为全部 8 种 DSH 语言补齐本地化的安装与使用说明，插件详情页会跟随 DSH 当前语言
+显示对应文档。升级到 0.2.0 后刷新一次网页即可。
 
 ## 开发
 

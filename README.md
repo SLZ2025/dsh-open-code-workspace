@@ -4,6 +4,11 @@ Open a VS Code `.code-workspace` file from the **DeepSeek Harness** sidebar and 
 all of its folders as one multi-root Workspace — the same idea as VS Code's
 *File → Open Workspace from File…*.
 
+The guide shown in DeepSeek Harness follows the current DSH UI language:
+[English](docs/GUIDE.md) · [简体中文](docs/GUIDE.zh.md) · [日本語](docs/GUIDE.ja.md) ·
+[Español](docs/GUIDE.es.md) · [Français](docs/GUIDE.fr.md) · [Deutsch](docs/GUIDE.de.md) ·
+[Русский](docs/GUIDE.ru.md) · [Português (Brasil)](docs/GUIDE.pt.md).
+
 <!-- prettier-ignore -->
 | Before | After |
 | ------ | ----- |
@@ -33,7 +38,7 @@ is copied, and the file itself is never executed.
 ## Install
 
 Published on npm as `dsh-open-code-workspace`. Install it from the **Plugins** page,
-or hand the package spec to the installer (`dsh-open-code-workspace@0.1.2`). The
+or hand the package spec to the installer (`dsh-open-code-workspace@0.2.0`). The
 bundle is a normal DSH bundle whose patch inserts one row:
 
 ```yaml
@@ -90,8 +95,9 @@ refused before any dialog or link work happens.
 
 ## Upgrading
 
-0.1.2 updates the Host routes to DSH 0.3's WebServer authentication contract.
-Upgrade to 0.1.2 and refresh the Web page once after the plugin reloads.
+0.2.0 adds localized install and usage guides for all eight DSH languages; the
+guide in the plugin detail follows the current DSH language. Upgrade to 0.2.0
+and refresh the Web page once after the plugin reloads.
 
 ## Development
 

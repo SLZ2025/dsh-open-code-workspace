@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Abrir workspace a partir de um arquivo",
+    "description": "Adiciona um botão ao cabeçalho de workspaces da barra lateral: escolha um arquivo .code-workspace e abra todas as suas pastas como um único workspace multi-raiz.",
+    "detail": "docs/GUIDE.pt.md"
+  }
+}

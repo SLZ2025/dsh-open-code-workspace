@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Workspace aus Datei öffnen",
+    "description": "Fügt der Kopfzeile der Arbeitsbereiche in der Seitenleiste eine Schaltfläche hinzu: Wählen Sie eine .code-workspace-Datei und öffnen Sie alle ihre Ordner als einen Multi-Root-Workspace.",
+    "detail": "docs/GUIDE.de.md"
+  }
+}

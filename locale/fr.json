@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Ouvrir un espace de travail depuis un fichier",
+    "description": "Ajoute un bouton à l’en-tête des espaces de travail de la barre latérale : choisissez un fichier .code-workspace et ouvrez tous ses dossiers dans un seul espace de travail multi-racines.",
+    "detail": "docs/GUIDE.fr.md"
+  }
+}
